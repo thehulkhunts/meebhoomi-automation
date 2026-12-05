@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Land Records Practice Form</title>
+</head>
+
+<body>
+
+    <h2>Land Records Registration</h2>
+
+    <!-- District dropdown -->
+    <label>District:</label>
+
+    <select id="district">
+        <option value="">Select District</option>
+        <option value="annamayya">Annamayya</option>
+        <option value="tirupati">Tirupati</option>
+        <option value="nellore">Nellore</option>
+    </select>
+
+    <br><br>
+
+    <!-- Mandal dropdown -->
+    <label>Mandal:</label>
+
+    <select id="mandal">
+        <option value="">Select Mandal</option>
+    </select>
+
+    <br><br>
+
+    <!-- Village dropdown -->
+    <label>Village:</label>
+
+    <select id="village">
+        <option value="">Select Village</option>
+    </select>
+
+    <br><br>
+
+    <!-- Survey number -->
+    <label>Survey Number:</label>
+
+    <input id="survey" type="text">
+
+    <br><br>
+
+    <!-- Landowner -->
+    <label>Landowner:</label>
+
+    <input id="owner" type="text">
+
+    <br><br>
+
+    <!-- Category -->
+    <label>Category:</label>
+
+    <input id="category" type="text">
+
+    <br><br>
+
+    <button id="submit" type="button">Submit</button>
+
+    <p id="result"></p>
+
+
+    <script>
+
+        // Practice data matching land_details.xlsx
+
+        const data = {
+
+            annamayya: {
+                vayalpad: [
+                    "Village1",
+                    "Village2",
+                    "Village3"
+
+                ]
+            },
+
+            tirupati: {
+                renigunta: [
+                    "Village4",
+                    "Village5"
+
+                ]
+            },
+
+            nellore: {
+                sullurpet: [
+                    "Village6",
+                    "Village7"
+                ]
+            }
+
+        };
+
+
+        const district = document.getElementById("district");
+
+        const mandal = document.getElementById("mandal");
+
+        const village = document.getElementById("village");
+
+
+        // Reset dropdown options
+
+        function resetDropdown(element, label) {
+
+            element.innerHTML = "";
+
+            element.add(new Option(label, ""));
+
+        }
+
+
+        // When District changes
+
+        district.addEventListener("change", function () {
+
+            resetDropdown(mandal, "Select Mandal");
+
+            resetDropdown(village, "Select Village");
+
+            setTimeout(() => {
+
+                const mandals = data[district.value] || {};
+
+                Object.keys(mandals).forEach(name => {
+
+                    mandal.add(new Option(name, name));
+
+                });
+
+            }, 500);
+
+        });
+
+
+        // When Mandal changes
+
+        mandal.addEventListener("change", function () {
+
+            resetDropdown(village, "Select Village");
+
+            setTimeout(() => {
+
+                const villages =
+                    data[district.value]?.[mandal.value] || [];
+
+                villages.forEach(name => {
+
+                    village.add(new Option(name, name));
+
+                });
+
+            }, 500);
+
+        });
+
+
+        // Submit form
+
+        document.getElementById("submit").addEventListener("click", function () {
+
+            document.getElementById("result").textContent =
+                "Record submitted successfully: " +
+                document.getElementById("owner").value;
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+
+# Generated output files
+output/*
+!output/.gitkeep
+
+# Temporary files
+*.log
