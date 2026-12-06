@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 env:
-  DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+  DOCKERHUB_USERNAME: vinayjadhav
 
 jobs:
   build:
