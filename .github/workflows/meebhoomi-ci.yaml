@@ -1,0 +1,52 @@
+name: meebhoomi-ci-automation
+
+on:
+  push:
+    branches:
+      - main
+      - meebhoomi-ci-automation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+
+jobs:
+  build:
+    name: build meebhoomi-ci-automation
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: setup python
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.15
+
+      - name: install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: run tests 
+        run: |
+             pytest --maxfail=1 --disable-warnings -q
+
+      - name: build docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: false
+          tags: ${{ env.DOCKERHUB_USERNAME }}/meebhoomi-ci-automation:latest
+
+      - name: run docker container
+        run: |
+          docker run --rm ${{ env.DOCKERHUB_USERNAME }}/meebhoomi-ci-automation:latest 
+
+      
